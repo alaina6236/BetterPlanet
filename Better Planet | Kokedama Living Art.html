@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Better Planet | Kokedama Living Art</title>
+    <meta name="description" content="Discover the art of kokedama - Japanese moss ball plants. Shop handcrafted kokedamas and learn plant care.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Earthy Color Palette */
+            --moss: #4a5d4a;
+            --moss-light: #6b7f6b;
+            --moss-dark: #3a4a3a;
+            --earth: #8b7355;
+            --earth-light: #a89078;
+            --sand: #f5f1eb;
+            --cream: #faf8f5;
+            --bark: #5c4a3a;
+            --stone: #9a9a8a;
+            --white: #ffffff;
+            --text: #2d2d2d;
+            --text-light: #666666;
+
+            /* Typography */
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Work Sans', -apple-system, sans-serif;
+
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2.5rem;
+            --space-xl: 4rem;
+
+            /* Transitions */
+            --transition: 0.3s ease;
+        }
+
+        /* ===== BASE STYLES ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--cream);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* Focus styles for accessibility */
+        :focus-visible {
+            outline: 2px solid var(--moss);
+            outline-offset: 2px;
+        }
+
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--moss);
+            color: var(--white);
+            padding: var(--space-sm) var(--space-md);
+            z-index: 1000;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--cream);
+            z-index: 100;
+            border-bottom: 1px solid rgba(74, 93, 74, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) var(--space-md);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            color: var(--moss);
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--moss);
+            transition: width var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link:focus::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            color: var(--moss);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            background: var(--sand);
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .lang-btn {
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all var(--transition);
+        }
+
+        .lang-btn.active {
+            background: var(--moss);
+            color: var(--white);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--moss);
+        }
+
+        .cart-btn {
+            position: relative;
+            padding: var(--space-xs);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--earth);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: var(--space-xs);
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--moss);
+            transition: var(--transition);
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--cream);
+                flex-direction: column;
+                padding: var(--space-md);
+                gap: var(--space-md);
+                border-bottom: 1px solid rgba(74, 93, 74, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(74, 93, 74, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--moss-dark);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: var(--space-lg);
+            max-width: 480px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-placeholder {
+            aspect-ratio: 4/5;
+            background: linear-gradient(145deg, var(--moss-light) 0%, var(--moss) 100%);
+            border-radius: 200px 200px 100px 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sand);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            text-align: center;
+            padding: var(--space-lg);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm) var(--space-lg);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all var(--transition);
+            border-radius: 2px;
+        }
+
+        .btn-primary {
+            background: var(--moss);
+            color: var(--white);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: var(--moss-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--moss);
+            border: 1px solid var(--moss);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background: var(--moss);
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-image {
+                order: -1;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: var(--space-xl) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--moss-dark);
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== SHOP SECTION ===== */
+        .shop {
+            background: var(--white);
+        }
+
+        .product-filters {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: var(--space-xs) var(--space-md);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            border: 1px solid var(--stone);
+            border-radius: 20px;
+            transition: all var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn:focus,
+        .filter-btn.active {
+            background: var(--moss);
+            color: var(--white);
+            border-color: var(--moss);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .product-card {
+            background: var(--cream);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(74, 93, 74, 0.15);
+        }
+
+        .product-image {
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, var(--moss-light) 0%, var(--moss) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sand);
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+        }
+
+        .product-info {
+            padding: var(--space-md);
+        }
+
+        .product-name {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: var(--space-xs);
+            color: var(--moss-dark);
+        }
+
+        .product-care {
+            display: flex;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+
+        .care-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            background: var(--sand);
+            color: var(--text-light);
+            border-radius: 10px;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            color: var(--earth);
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: var(--space-sm);
+            background: var(--moss);
+            color: var(--white);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: background var(--transition);
+        }
+
+        .add-to-cart:hover,
+        .add-to-cart:focus {
+            background: var(--moss-dark);
+        }
+
+        /* ===== PLANT LIBRARY ===== */
+        .plant-library {
+            background: var(--sand);
+        }
+
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .plant-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: var(--space-lg);
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: var(--space-md);
+            transition: box-shadow var(--transition);
+        }
+
+        .plant-card:hover {
+            box-shadow: 0 8px 30px rgba(74, 93, 74, 0.1);
+        }
+
+        .plant-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--moss);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sand);
+            font-size: 2.5rem;
+        }
+
+        .plant-details h3 {
+            font-size: 1.35rem;
+            color: var(--moss-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .plant-details .latin-name {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .care-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xs);
+            margin-top: var(--space-sm);
+        }
+
+        .care-item {
+            text-align: center;
+            padding: var(--space-xs);
+            background: var(--sand);
+            border-radius: 4px;
+        }
+
+        .care-item span {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+
+        .care-item strong {
+            font-size: 0.85rem;
+            color: var(--moss);
+        }
+
+        .plant-expand {
+            grid-column: 1 / -1;
+            margin-top: var(--space-sm);
+        }
+
+        .expand-btn {
+            width: 100%;
+            padding: var(--space-sm);
+            color: var(--moss);
+            font-size: 0.85rem;
+            border: 1px solid var(--moss);
+            border-radius: 4px;
+            transition: all var(--transition);
+        }
+
+        .expand-btn:hover,
+        .expand-btn:focus {
+            background: var(--moss);
+            color: var(--white);
+        }
+
+        .care-details {
+            display: none;
+            grid-column: 1 / -1;
+            padding: var(--space-md);
+            background: var(--sand);
+            border-radius: 4px;
+            margin-top: var(--space-sm);
+        }
+
+        .care-details.active {
+            display: block;
+        }
+
+        .care-details h4 {
+            font-size: 1rem;
+            color: var(--moss-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .care-details ul {
+            margin-left: var(--space-md);
+            color: var(--text-light);
+        }
+
+        .care-details li {
+            margin-bottom: var(--space-xs);
+        }
+
+        @media (max-width: 480px) {
+            .plant-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .plant-icon {
+                margin: 0 auto;
+            }
+        }
+
+        /* ===== CARE GUIDE SECTION ===== */
+        .care-guide {
+            background: var(--white);
+        }
+
+        .guide-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .tab-btn:hover,
+        .tab-btn:focus,
+        .tab-btn.active {
+            color: var(--moss);
+            border-bottom-color: var(--moss);
+        }
+
+        .tab-content {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .guide-steps {
+            list-style: none;
+        }
+
+        .guide-step {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--moss);
+            color: var(--white);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-content h4 {
+            font-size: 1.25rem;
+            color: var(--moss-dark);
+            margin-bottom: var(--space-xs);
+        }
+
+        .step-content p {
+            color: var(--text-light);
+        }
+
+        /* ===== SOCIAL FEED ===== */
+        .social-feed {
+            background: var(--sand);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--space-sm);
+        }
+
+        .social-post {
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, var(--moss-light) 0%, var(--earth-light) 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .social-post-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(74, 93, 74, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition);
+            color: var(--white);
+            padding: var(--space-md);
+            text-align: center;
+        }
+
+        .social-post:hover .social-post-overlay,
+        .social-post:focus .social-post-overlay {
+            opacity: 1;
+        }
+
+        .social-post-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sand);
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            margin-top: var(--space-lg);
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--moss);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: all var(--transition);
+        }
+
+        .social-link:hover,
+        .social-link:focus {
+            background: var(--moss-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            background: var(--moss);
+            color: var(--white);
+            text-align: center;
+            padding: var(--space-xl) 0;
+        }
+
+        .newsletter h2 {
+            color: var(--white);
+            margin-bottom: var(--space-sm);
+        }
+
+        .newsletter p {
+            opacity: 0.9;
+            margin-bottom: var(--space-lg);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: var(--space-sm);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: var(--space-sm) var(--space-md);
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--earth);
+            color: var(--white);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: background var(--transition);
+        }
+
+        .newsletter-form button:hover,
+        .newsletter-form button:focus {
+            background: var(--bark);
+        }
+
+        @media (max-width: 480px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bark);
+            color: var(--sand);
+            padding: var(--space-xl) 0 var(--space-lg);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer li {
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer a {
+            color: var(--sand);
+            opacity: 0.8;
+            transition: opacity var(--transition);
+        }
+
+        .footer a:hover,
+        .footer a:focus {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* ===== CART MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md);
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            color: var(--moss-dark);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            transition: color var(--transition);
+        }
+
+        .modal-close:hover,
+        .modal-close:focus {
+            color: var(--text);
+        }
+
+        .modal-body {
+            padding: var(--space-md);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: var(--space-lg);
+            color: var(--text-light);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: var(--moss);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sand);
+            font-size: 0.75rem;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--moss-dark);
+        }
+
+        .cart-item-price {
+            color: var(--earth);
+            margin-bottom: var(--space-xs);
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--stone);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all var(--transition);
+        }
+
+        .qty-btn:hover,
+        .qty-btn:focus {
+            background: var(--moss);
+            color: var(--white);
+            border-color: var(--moss);
+        }
+
+        .cart-item-remove {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-left: auto;
+            transition: color var(--transition);
+        }
+
+        .cart-item-remove:hover,
+        .cart-item-remove:focus {
+            color: #c44;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-md);
+            font-size: 1.25rem;
+            border-top: 2px solid var(--moss);
+        }
+
+        .cart-total strong {
+            color: var(--moss-dark);
+        }
+
+        .modal-footer {
+            padding: var(--space-md);
+            border-top: 1px solid var(--sand);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: var(--space-md);
+            background: var(--moss);
+            color: var(--white);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: background var(--transition);
+        }
+
+        .checkout-btn:hover,
+        .checkout-btn:focus {
+            background: var(--moss-dark);
+        }
+
+        /* ===== TOAST NOTIFICATIONS ===== */
+        .toast-container {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            z-index: 300;
+        }
+
+        .toast {
+            background: var(--moss);
+            color: var(--white);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: 4px;
+            margin-top: var(--space-xs);
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* ===== LOADING STATES ===== */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--sand);
+            border-top-color: var(--moss);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="nav" aria-label="Main navigation">
+            <a href="#" class="logo">Better Planet</a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" role="list">
+                <li><a href="#shop" class="nav-link" data-i18n="navShop">Shop</a></li>
+                <li><a href="#library" class="nav-link" data-i18n="navLibrary">Plant Library</a></li>
+                <li><a href="#care" class="nav-link" data-i18n="navCare">Care Guide</a></li>
+                <li><a href="#community" class="nav-link" data-i18n="navCommunity">Community</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Language Toggle -->
+                <div class="lang-toggle" role="group" aria-label="Language selection">
+                    <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                    <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+                </div>
+
+                <button class="cart-btn" aria-label="Shopping cart" id="openCart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 id="hero-title" data-i18n="heroTitle">Living Art, Rooted in Nature</h1>
+                        <p data-i18n="heroDesc">Discover kokedama — the ancient Japanese art of growing plants in moss-wrapped soil balls. Each piece is handcrafted with care, bringing peaceful green beauty into your space.</p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="#shop" class="btn btn-primary" data-i18n="heroShopBtn">Shop Collection</a>
+                            <a href="#library" class="btn btn-secondary" data-i18n="heroLearnBtn">Learn More</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-image-placeholder" role="img" aria-label="Hanging kokedama moss ball" data-i18n="heroImageAlt">
+                            Hanging<br>Kokedama
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section class="shop" id="shop" aria-labelledby="shop-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="shop-title" data-i18n="shopTitle">Our Collection</h2>
+                    <p data-i18n="shopDesc">Handcrafted kokedama, ready to bring nature indoors. Each comes with a care card and hanging cord.</p>
+                </div>
+
+                <div class="product-filters" role="group" aria-label="Filter products">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+                    <button class="filter-btn" data-filter="low-light" data-i18n="filterLowLight">Low Light</button>
+                    <button class="filter-btn" data-filter="bright" data-i18n="filterBright">Bright Light</button>
+                    <button class="filter-btn" data-filter="beginner" data-i18n="filterBeginner">Beginner Friendly</button>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <!-- Products populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Plant Library -->
+        <section class="plant-library" id="library" aria-labelledby="library-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="library-title" data-i18n="libraryTitle">Plant Library</h2>
+                    <p data-i18n="libraryDesc">Learn about the plants that thrive as kokedama and how to keep them happy.</p>
+                </div>
+
+                <div class="library-grid" id="libraryGrid">
+                    <!-- Plants populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Care Guide -->
+        <section class="care-guide" id="care" aria-labelledby="care-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="care-title" data-i18n="careTitle">Kokedama Care Guide</h2>
+                    <p data-i18n="careDesc">Everything you need to know to keep your kokedama thriving.</p>
+                </div>
+
+                <div class="guide-tabs" role="tablist">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="watering" data-i18n="tabWatering">Watering</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="light" data-i18n="tabLight">Light</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="humidity" data-i18n="tabHumidity">Humidity</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-tab="maintenance" data-i18n="tabMaintenance">Maintenance</button>
+                </div>
+
+                <div class="tab-content active" id="watering" role="tabpanel">
+                    <ol class="guide-steps">
+                        <li class="guide-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 data-i18n="waterStep1Title">The Squeeze Test</h4>
+                                <p data-i18n="waterStep1Desc">Gently squeeze your kokedama. If it feels light and dry, it's time to water. Most kokedamas need watering every 5-7 days, but this varies by plant and environment.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 data-i18n="waterStep2Title">Soak Method</h4>
+                                <p data-i18n="waterStep2Desc">Submerge your kokedama in room-temperature water for 10-15 minutes. The moss ball should feel heavy and saturated when fully hydrated.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 data-i18n="waterStep3Title">Drain Well</h4>
+                                <p data-i18n="waterStep3Desc">Remove from water and gently squeeze out excess. Let it drip over a sink for a few minutes before hanging or placing back in its spot.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="tab-content" id="light" role="tabpanel">
+                    <ol class="guide-steps">
+                        <li class="guide-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 data-i18n="lightStep1Title">Know Your Plant</h4>
+                                <p data-i18n="lightStep1Desc">Different plants have different light needs. Ferns prefer low light, while ivy and pothos can handle brighter spots. Check the plant tag or our library for specifics.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 data-i18n="lightStep2Title">Avoid Direct Sun</h4>
+                                <p data-i18n="lightStep2Desc">Most kokedama plants prefer indirect light. Direct sunlight can dry out the moss quickly and scorch delicate leaves.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 data-i18n="lightStep3Title">Rotate Regularly</h4>
+                                <p data-i18n="lightStep3Desc">Rotate your kokedama weekly to ensure even growth and prevent it from leaning toward the light source.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="tab-content" id="humidity" role="tabpanel">
+                    <ol class="guide-steps">
+                        <li class="guide-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 data-i18n="humidStep1Title">Daily Misting</h4>
+                                <p data-i18n="humidStep1Desc">Mist your kokedama lightly each day, especially during dry winter months or if you have air conditioning. This keeps the moss green and healthy.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 data-i18n="humidStep2Title">Group Plants Together</h4>
+                                <p data-i18n="humidStep2Desc">Plants release moisture through their leaves. Grouping your kokedamas together creates a natural humidity zone.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 data-i18n="humidStep3Title">Bathroom Placement</h4>
+                                <p data-i18n="humidStep3Desc">If your bathroom has a window, it's an ideal spot for humidity-loving kokedamas like ferns and orchids.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="tab-content" id="maintenance" role="tabpanel">
+                    <ol class="guide-steps">
+                        <li class="guide-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 data-i18n="maintStep1Title">Monthly Feeding</h4>
+                                <p data-i18n="maintStep1Desc">Add a diluted liquid fertilizer (half strength) to the soaking water once a month during spring and summer growing season.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 data-i18n="maintStep2Title">Prune as Needed</h4>
+                                <p data-i18n="maintStep2Desc">Trim any yellowing leaves or leggy growth to keep your plant looking its best and encourage bushier growth.</p>
+                            </div>
+                        </li>
+                        <li class="guide-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 data-i18n="maintStep3Title">Rewrap When Necessary</h4>
+                                <p data-i18n="maintStep3Desc">After 1-2 years, the moss may deteriorate. You can rewrap with fresh moss or replant into a pot if the plant has outgrown its kokedama home.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social/Community Feed -->
+        <section class="social-feed" id="community" aria-labelledby="community-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="community-title" data-i18n="communityTitle">Community</h2>
+                    <p data-i18n="communityDesc">Share your kokedama journey with us. Tag #BetterPlanet for a chance to be featured.</p>
+                </div>
+
+                <div class="social-grid" id="socialGrid">
+                    <!-- Social posts populated by JavaScript -->
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Instagram" title="Follow us on Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Pinterest" title="Follow us on Pinterest">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="TikTok" title="Follow us on TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter" aria-labelledby="newsletter-title">
+            <div class="container">
+                <h2 id="newsletter-title" data-i18n="newsletterTitle">Join Our Garden</h2>
+                <p data-i18n="newsletterDesc">Get plant care tips, early access to new collections, and 10% off your first order.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <label for="email" class="sr-only" data-i18n="emailLabel">Email address</label>
+                    <input type="email" id="email" name="email" data-i18n-placeholder="emailPlaceholder" placeholder="Your email" required aria-required="true">
+                    <button type="submit" data-i18n="subscribeBtn">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Better Planet</h4>
+                    <p style="opacity: 0.8; font-size: 0.9rem;" data-i18n="footerTagline">Handcrafted kokedama bringing the calm of nature into your home.</p>
+                </div>
+                <div>
+                    <h4 data-i18n="footerShop">Shop</h4>
+                    <ul>
+                        <li><a href="#shop" data-i18n="footerAllKokedamas">All Kokedamas</a></li>
+                        <li><a href="#shop" data-i18n="footerBeginner">Beginner Friendly</a></li>
+                        <li><a href="#shop" data-i18n="footerGifts">Gift Sets</a></li>
+                        <li><a href="#" data-i18n="footerSupplies">Care Supplies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footerLearn">Learn</h4>
+                    <ul>
+                        <li><a href="#library" data-i18n="footerPlantLibrary">Plant Library</a></li>
+                        <li><a href="#care" data-i18n="footerCareGuide">Care Guide</a></li>
+                        <li><a href="#" data-i18n="footerFaq">FAQ</a></li>
+                        <li><a href="#" data-i18n="footerWorkshops">Workshops</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-i18n="footerContact">Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@betterplanet.com">hello@betterplanet.com</a></li>
+                        <li><a href="#" data-i18n="footerShipping">Shipping Info</a></li>
+                        <li><a href="#" data-i18n="footerReturns">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Better Planet. <span data-i18n="footerRights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal" role="dialog" aria-labelledby="cart-title" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="cart-title" data-i18n="cartTitle">Your Cart</h2>
+                <button class="modal-close" id="closeCart" aria-label="Close cart">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <p class="cart-empty" data-i18n="cartEmpty">Your cart is empty</p>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <span data-i18n="cartTotalLabel">Total</span>
+                <strong>$0</strong>
+            </div>
+            <div class="modal-footer" id="cartFooter" style="display: none;">
+                <button class="checkout-btn" id="checkoutBtn" data-i18n="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script>
+        // ===== TRANSLATIONS =====
+        const translations = {
+            en: {
+                // Navigation
+                skipLink: "Skip to main content",
+                navShop: "Shop",
+                navLibrary: "Plant Library",
+                navCare: "Care Guide",
+                navCommunity: "Community",
+
+                // Hero
+                heroTitle: "Living Art, Rooted in Nature",
+                heroDesc: "Discover kokedama — the ancient Japanese art of growing plants in moss-wrapped soil balls. Each piece is handcrafted with care, bringing peaceful green beauty into your space.",
+                heroShopBtn: "Shop Collection",
+                heroLearnBtn: "Learn More",
+                heroImageAlt: "Hanging<br>Kokedama",
+
+                // Shop
+                shopTitle: "Our Collection",
+                shopDesc: "Handcrafted kokedama, ready to bring nature indoors. Each comes with a care card and hanging cord.",
+                filterAll: "All",
+                filterLowLight: "Low Light",
+                filterBright: "Bright Light",
+                filterBeginner: "Beginner Friendly",
+                addToCart: "Add to Cart",
+                lowLight: "Low Light",
+                bright: "Bright",
+
+                // Library
+                libraryTitle: "Plant Library",
+                libraryDesc: "Learn about the plants that thrive as kokedama and how to keep them happy.",
+                viewCareTips: "View Care Tips",
+                hideCareTips: "Hide Care Tips",
+                careTipsTitle: "Care Tips",
+                lightLabel: "Light",
+                waterLabel: "Water",
+                humidityLabel: "Humidity",
+
+                // Care Guide
+                careTitle: "Kokedama Care Guide",
+                careDesc: "Everything you need to know to keep your kokedama thriving.",
+                tabWatering: "Watering",
+                tabLight: "Light",
+                tabHumidity: "Humidity",
+                tabMaintenance: "Maintenance",
+
+                // Watering steps
+                waterStep1Title: "The Squeeze Test",
+                waterStep1Desc: "Gently squeeze your kokedama. If it feels light and dry, it's time to water. Most kokedamas need watering every 5-7 days, but this varies by plant and environment.",
+                waterStep2Title: "Soak Method",
+                waterStep2Desc: "Submerge your kokedama in room-temperature water for 10-15 minutes. The moss ball should feel heavy and saturated when fully hydrated.",
+                waterStep3Title: "Drain Well",
+                waterStep3Desc: "Remove from water and gently squeeze out excess. Let it drip over a sink for a few minutes before hanging or placing back in its spot.",
+
+                // Light steps
+                lightStep1Title: "Know Your Plant",
+                lightStep1Desc: "Different plants have different light needs. Ferns prefer low light, while ivy and pothos can handle brighter spots. Check the plant tag or our library for specifics.",
+                lightStep2Title: "Avoid Direct Sun",
+                lightStep2Desc: "Most kokedama plants prefer indirect light. Direct sunlight can dry out the moss quickly and scorch delicate leaves.",
+                lightStep3Title: "Rotate Regularly",
+                lightStep3Desc: "Rotate your kokedama weekly to ensure even growth and prevent it from leaning toward the light source.",
+
+                // Humidity steps
+                humidStep1Title: "Daily Misting",
+                humidStep1Desc: "Mist your kokedama lightly each day, especially during dry winter months or if you have air conditioning. This keeps the moss green and healthy.",
+                humidStep2Title: "Group Plants Together",
+                humidStep2Desc: "Plants release moisture through their leaves. Grouping your kokedamas together creates a natural humidity zone.",
+                humidStep3Title: "Bathroom Placement",
+                humidStep3Desc: "If your bathroom has a window, it's an ideal spot for humidity-loving kokedamas like ferns and orchids.",
+
+                // Maintenance steps
+                maintStep1Title: "Monthly Feeding",
+                maintStep1Desc: "Add a diluted liquid fertilizer (half strength) to the soaking water once a month during spring and summer growing season.",
+                maintStep2Title: "Prune as Needed",
+                maintStep2Desc: "Trim any yellowing leaves or leggy growth to keep your plant looking its best and encourage bushier growth.",
+                maintStep3Title: "Rewrap When Necessary",
+                maintStep3Desc: "After 1-2 years, the moss may deteriorate. You can rewrap with fresh moss or replant into a pot if the plant has outgrown its kokedama home.",
+
+                // Community
+                communityTitle: "Community",
+                communityDesc: "Share your kokedama journey with us. Tag #BetterPlanet for a chance to be featured.",
+
+                // Newsletter
+                newsletterTitle: "Join Our Garden",
+                newsletterDesc: "Get plant care tips, early access to new collections, and 10% off your first order.",
+                emailLabel: "Email address",
+                emailPlaceholder: "Your email",
+                subscribeBtn: "Subscribe",
+                subscribeSuccess: "Thanks for subscribing!",
+
+                // Footer
+                footerTagline: "Handcrafted kokedama bringing the calm of nature into your home.",
+                footerShop: "Shop",
+                footerAllKokedamas: "All Kokedamas",
+                footerBeginner: "Beginner Friendly",
+                footerGifts: "Gift Sets",
+                footerSupplies: "Care Supplies",
+                footerLearn: "Learn",
+                footerPlantLibrary: "Plant Library",
+                footerCareGuide: "Care Guide",
+                footerFaq: "FAQ",
+                footerWorkshops: "Workshops",
+                footerContact: "Contact",
+                footerShipping: "Shipping Info",
+                footerReturns: "Returns",
+                footerRights: "All rights reserved.",
+
+                // Cart
+                cartTitle: "Your Cart",
+                cartEmpty: "Your cart is empty",
+                cartTotalLabel: "Total",
+                checkoutBtn: "Proceed to Checkout",
+                removeItem: "Remove",
+                addedToCart: "added to cart",
+                checkoutRedirect: "Redirecting to checkout..."
+            },
+            es: {
+                // Navigation
+                skipLink: "Saltar al contenido principal",
+                navShop: "Tienda",
+                navLibrary: "Biblioteca de Plantas",
+                navCare: "Guía de Cuidados",
+                navCommunity: "Comunidad",
+
+                // Hero
+                heroTitle: "Arte Vivo, Enraizado en la Naturaleza",
+                heroDesc: "Descubre el kokedama — el antiguo arte japonés de cultivar plantas en bolas de tierra envueltas en musgo. Cada pieza está hecha a mano con cuidado, trayendo belleza verde y paz a tu espacio.",
+                heroShopBtn: "Ver Colección",
+                heroLearnBtn: "Saber Más",
+                heroImageAlt: "Kokedama<br>Colgante",
+
+                // Shop
+                shopTitle: "Nuestra Colección",
+                shopDesc: "Kokedamas hechos a mano, listos para traer la naturaleza a tu hogar. Cada uno incluye una tarjeta de cuidados y cuerda para colgar.",
+                filterAll: "Todos",
+                filterLowLight: "Poca Luz",
+                filterBright: "Mucha Luz",
+                filterBeginner: "Para Principiantes",
+                addToCart: "Añadir al Carrito",
+                lowLight: "Poca Luz",
+                bright: "Brillante",
+
+                // Library
+                libraryTitle: "Biblioteca de Plantas",
+                libraryDesc: "Aprende sobre las plantas que prosperan como kokedama y cómo mantenerlas felices.",
+                viewCareTips: "Ver Consejos de Cuidado",
+                hideCareTips: "Ocultar Consejos",
+                careTipsTitle: "Consejos de Cuidado",
+                lightLabel: "Luz",
+                waterLabel: "Agua",
+                humidityLabel: "Humedad",
+
+                // Care Guide
+                careTitle: "Guía de Cuidados del Kokedama",
+                careDesc: "Todo lo que necesitas saber para mantener tu kokedama prosperando.",
+                tabWatering: "Riego",
+                tabLight: "Luz",
+                tabHumidity: "Humedad",
+                tabMaintenance: "Mantenimiento",
+
+                // Watering steps
+                waterStep1Title: "La Prueba del Apretón",
+                waterStep1Desc: "Aprieta suavemente tu kokedama. Si se siente ligero y seco, es hora de regar. La mayoría de los kokedamas necesitan riego cada 5-7 días, pero esto varía según la planta y el ambiente.",
+                waterStep2Title: "Método de Inmersión",
+                waterStep2Desc: "Sumerge tu kokedama en agua a temperatura ambiente durante 10-15 minutos. La bola de musgo debe sentirse pesada y saturada cuando esté completamente hidratada.",
+                waterStep3Title: "Escurrir Bien",
+                waterStep3Desc: "Retíralo del agua y exprime suavemente el exceso. Déjalo gotear sobre un fregadero durante unos minutos antes de colgarlo o colocarlo en su lugar.",
+
+                // Light steps
+                lightStep1Title: "Conoce Tu Planta",
+                lightStep1Desc: "Diferentes plantas tienen diferentes necesidades de luz. Los helechos prefieren poca luz, mientras que la hiedra y el pothos pueden manejar lugares más brillantes. Consulta la etiqueta de la planta o nuestra biblioteca para detalles.",
+                lightStep2Title: "Evita el Sol Directo",
+                lightStep2Desc: "La mayoría de las plantas de kokedama prefieren luz indirecta. La luz solar directa puede secar el musgo rápidamente y quemar las hojas delicadas.",
+                lightStep3Title: "Rota Regularmente",
+                lightStep3Desc: "Rota tu kokedama semanalmente para asegurar un crecimiento uniforme y evitar que se incline hacia la fuente de luz.",
+
+                // Humidity steps
+                humidStep1Title: "Nebulización Diaria",
+                humidStep1Desc: "Rocía tu kokedama ligeramente cada día, especialmente durante los meses secos de invierno o si tienes aire acondicionado. Esto mantiene el musgo verde y saludable.",
+                humidStep2Title: "Agrupa las Plantas",
+                humidStep2Desc: "Las plantas liberan humedad a través de sus hojas. Agrupar tus kokedamas crea una zona de humedad natural.",
+                humidStep3Title: "Ubicación en el Baño",
+                humidStep3Desc: "Si tu baño tiene una ventana, es un lugar ideal para kokedamas que aman la humedad como helechos y orquídeas.",
+
+                // Maintenance steps
+                maintStep1Title: "Alimentación Mensual",
+                maintStep1Desc: "Añade un fertilizante líquido diluido (mitad de fuerza) al agua de remojo una vez al mes durante la temporada de crecimiento de primavera y verano.",
+                maintStep2Title: "Poda Según Sea Necesario",
+                maintStep2Desc: "Recorta las hojas amarillentas o el crecimiento excesivo para mantener tu planta en su mejor aspecto y fomentar un crecimiento más frondoso.",
+                maintStep3Title: "Reenvuelve Cuando Sea Necesario",
+                maintStep3Desc: "Después de 1-2 años, el musgo puede deteriorarse. Puedes reenvolver con musgo fresco o trasplantar a una maceta si la planta ha superado su hogar kokedama.",
+
+                // Community
+                communityTitle: "Comunidad",
+                communityDesc: "Comparte tu viaje con kokedamas con nosotros. Etiqueta #BetterPlanet para tener la oportunidad de ser destacado.",
+
+                // Newsletter
+                newsletterTitle: "Únete a Nuestro Jardín",
+                newsletterDesc: "Recibe consejos de cuidado de plantas, acceso anticipado a nuevas colecciones y 10% de descuento en tu primer pedido.",
+                emailLabel: "Correo electrónico",
+                emailPlaceholder: "Tu correo electrónico",
+                subscribeBtn: "Suscribirse",
+                subscribeSuccess: "¡Gracias por suscribirte!",
+
+                // Footer
+                footerTagline: "Kokedamas hechos a mano que traen la calma de la naturaleza a tu hogar.",
+                footerShop: "Tienda",
+                footerAllKokedamas: "Todos los Kokedamas",
+                footerBeginner: "Para Principiantes",
+                footerGifts: "Sets de Regalo",
+                footerSupplies: "Suministros de Cuidado",
+                footerLearn: "Aprender",
+                footerPlantLibrary: "Biblioteca de Plantas",
+                footerCareGuide: "Guía de Cuidados",
+                footerFaq: "Preguntas Frecuentes",
+                footerWorkshops: "Talleres",
+                footerContact: "Contacto",
+                footerShipping: "Información de Envío",
+                footerReturns: "Devoluciones",
+                footerRights: "Todos los derechos reservados.",
+
+                // Cart
+                cartTitle: "Tu Carrito",
+                cartEmpty: "Tu carrito está vacío",
+                cartTotalLabel: "Total",
+                checkoutBtn: "Proceder al Pago",
+                removeItem: "Eliminar",
+                addedToCart: "añadido al carrito",
+                checkoutRedirect: "Redirigiendo al pago..."
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // ===== DATA =====
+        const products = [
+            {
+                id: 1,
+                name: "Fern Serenity",
+                nameEs: "Serenidad de Helecho",
+                plant: "Boston Fern",
+                plantEs: "Helecho de Boston",
+                price: 38,
+                light: "low-light",
+                water: "Medium",
+                waterEs: "Medio",
+                difficulty: "beginner",
+                tags: ["low-light", "beginner"]
+            },
+            {
+                id: 2,
+                name: "Ivy Cascade",
+                nameEs: "Cascada de Hiedra",
+                plant: "English Ivy",
+                plantEs: "Hiedra Inglesa",
+                price: 32,
+                light: "bright",
+                water: "Low",
+                waterEs: "Bajo",
+                difficulty: "beginner",
+                tags: ["bright", "beginner"]
+            },
+            {
+                id: 3,
+                name: "Peace Sphere",
+                nameEs: "Esfera de Paz",
+                plant: "Peace Lily",
+                plantEs: "Lirio de la Paz",
+                price: 45,
+                light: "low-light",
+                water: "Medium",
+                waterEs: "Medio",
+                difficulty: "intermediate",
+                tags: ["low-light"]
+            },
+            {
+                id: 4,
+                name: "Pothos Dream",
+                nameEs: "Sueño de Pothos",
+                plant: "Golden Pothos",
+                plantEs: "Pothos Dorado",
+                price: 35,
+                light: "bright",
+                water: "Low",
+                waterEs: "Bajo",
+                difficulty: "beginner",
+                tags: ["bright", "beginner"]
+            },
+            {
+                id: 5,
+                name: "Asparagus Cloud",
+                nameEs: "Nube de Espárrago",
+                plant: "Asparagus Fern",
+                plantEs: "Helecho Espárrago",
+                price: 40,
+                light: "bright",
+                water: "Medium",
+                waterEs: "Medio",
+                difficulty: "intermediate",
+                tags: ["bright"]
+            },
+            {
+                id: 6,
+                name: "Philodendron Heart",
+                nameEs: "Corazón de Filodendro",
+                plant: "Heart Leaf Philodendron",
+                plantEs: "Filodendro Hoja de Corazón",
+                price: 36,
+                light: "low-light",
+                water: "Low",
+                waterEs: "Bajo",
+                difficulty: "beginner",
+                tags: ["low-light", "beginner"]
+            }
+        ];
+
+        const plants = [
+            {
+                name: "Boston Fern",
+                nameEs: "Helecho de Boston",
+                latin: "Nephrolepis exaltata",
+                icon: "🌿",
+                light: "Low-Medium",
+                lightEs: "Bajo-Medio",
+                water: "High",
+                waterEs: "Alto",
+                humidity: "High",
+                humidityEs: "Alta",
+                care: [
+                    "Keep soil consistently moist but not waterlogged",
+                    "Mist daily or place near a humidifier",
+                    "Avoid direct sunlight - prefers bright, indirect light",
+                    "Feed monthly during spring and summer",
+                    "Remove yellow or brown fronds promptly"
+                ],
+                careEs: [
+                    "Mantén el suelo húmedo pero no encharcado",
+                    "Rocía diariamente o coloca cerca de un humidificador",
+                    "Evita la luz solar directa - prefiere luz indirecta brillante",
+                    "Alimenta mensualmente durante primavera y verano",
+                    "Retira las hojas amarillas o marrones rápidamente"
+                ]
+            },
+            {
+                name: "English Ivy",
+                nameEs: "Hiedra Inglesa",
+                latin: "Hedera helix",
+                icon: "🌱",
+                light: "Medium-Bright",
+                lightEs: "Medio-Alto",
+                water: "Medium",
+                waterEs: "Medio",
+                humidity: "Medium",
+                humidityEs: "Media",
+                care: [
+                    "Allow top inch of moss to dry between waterings",
+                    "Tolerates lower light but grows best in bright indirect",
+                    "Prune regularly to encourage bushy growth",
+                    "Watch for spider mites in dry conditions",
+                    "Can train vines to climb or trail"
+                ],
+                careEs: [
+                    "Deja secar la capa superior del musgo entre riegos",
+                    "Tolera poca luz pero crece mejor con luz indirecta brillante",
+                    "Poda regularmente para fomentar crecimiento frondoso",
+                    "Vigila los ácaros en condiciones secas",
+                    "Puedes entrenar las enredaderas para trepar o colgar"
+                ]
+            },
+            {
+                name: "Golden Pothos",
+                nameEs: "Pothos Dorado",
+                latin: "Epipremnum aureum",
+                icon: "💚",
+                light: "Low-Bright",
+                lightEs: "Bajo-Alto",
+                water: "Low",
+                waterEs: "Bajo",
+                humidity: "Low",
+                humidityEs: "Baja",
+                care: [
+                    "Extremely forgiving - perfect for beginners",
+                    "Allow moss to dry out between waterings",
+                    "Thrives in almost any light condition",
+                    "Propagates easily from cuttings",
+                    "Yellowing leaves often indicate overwatering"
+                ],
+                careEs: [
+                    "Muy tolerante - perfecta para principiantes",
+                    "Deja secar el musgo entre riegos",
+                    "Prospera en casi cualquier condición de luz",
+                    "Se propaga fácilmente por esquejes",
+                    "Las hojas amarillas suelen indicar exceso de riego"
+                ]
+            },
+            {
+                name: "Peace Lily",
+                nameEs: "Lirio de la Paz",
+                latin: "Spathiphyllum",
+                icon: "🤍",
+                light: "Low-Medium",
+                lightEs: "Bajo-Medio",
+                water: "Medium",
+                waterEs: "Medio",
+                humidity: "Medium",
+                humidityEs: "Media",
+                care: [
+                    "Drooping leaves signal it's time to water",
+                    "Blooms best in brighter light",
+                    "Keep away from cold drafts",
+                    "Wipe leaves regularly to remove dust",
+                    "Toxic to pets - keep out of reach"
+                ],
+                careEs: [
+                    "Las hojas caídas indican que es hora de regar",
+                    "Florece mejor con más luz",
+                    "Mantén alejada de corrientes frías",
+                    "Limpia las hojas regularmente para quitar el polvo",
+                    "Tóxica para mascotas - mantén fuera de su alcance"
+                ]
+            },
+            {
+                name: "Heart Leaf Philodendron",
+                nameEs: "Filodendro Hoja de Corazón",
+                latin: "Philodendron hederaceum",
+                icon: "💗",
+                light: "Low-Medium",
+                lightEs: "Bajo-Medio",
+                water: "Medium",
+                waterEs: "Medio",
+                humidity: "Medium",
+                humidityEs: "Media",
+                care: [
+                    "Very adaptable to various light conditions",
+                    "Water when top of moss feels dry",
+                    "Appreciates occasional misting",
+                    "Prune to maintain desired shape",
+                    "Fast-growing - may need larger kokedama eventually"
+                ],
+                careEs: [
+                    "Muy adaptable a varias condiciones de luz",
+                    "Riega cuando la parte superior del musgo esté seca",
+                    "Aprecia la nebulización ocasional",
+                    "Poda para mantener la forma deseada",
+                    "Crece rápido - puede necesitar un kokedama más grande eventualmente"
+                ]
+            },
+            {
+                name: "Asparagus Fern",
+                nameEs: "Helecho Espárrago",
+                latin: "Asparagus setaceus",
+                icon: "🌲",
+                light: "Medium-Bright",
+                lightEs: "Medio-Alto",
+                water: "Medium",
+                waterEs: "Medio",
+                humidity: "Medium",
+                humidityEs: "Media",
+                care: [
+                    "Not a true fern - more drought tolerant",
+                    "Prefers bright, indirect light",
+                    "Yellowing indicates too little water or light",
+                    "May produce small white flowers and red berries",
+                    "Has small thorns - handle with care"
+                ],
+                careEs: [
+                    "No es un helecho verdadero - más tolerante a la sequía",
+                    "Prefiere luz indirecta brillante",
+                    "El amarillamiento indica falta de agua o luz",
+                    "Puede producir pequeñas flores blancas y bayas rojas",
+                    "Tiene pequeñas espinas - maneja con cuidado"
+                ]
+            }
+        ];
+
+        const socialPosts = [
+            { caption: "Morning light, morning ritual", captionEs: "Luz de la mañana, ritual matutino", likes: 247 },
+            { caption: "New addition to the family", captionEs: "Nueva adición a la familia", likes: 189 },
+            { caption: "Bathroom jungle vibes", captionEs: "Ambiente de jungla en el baño", likes: 312 },
+            { caption: "DIY workshop this Saturday!", captionEs: "¡Taller DIY este sábado!", likes: 156 },
+            { caption: "One year growth update", captionEs: "Actualización de crecimiento de un año", likes: 423 },
+            { caption: "Gift wrapping station ready", captionEs: "Estación de envoltura de regalos lista", likes: 198 }
+        ];
+
+        // ===== STATE =====
+        let cart = [];
+
+        // ===== DOM ELEMENTS =====
+        const productGrid = document.getElementById('productGrid');
+        const libraryGrid = document.getElementById('libraryGrid');
+        const socialGrid = document.getElementById('socialGrid');
+        const cartModal = document.getElementById('cartModal');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartFooter = document.getElementById('cartFooter');
+        const toastContainer = document.getElementById('toastContainer');
+
+        // ===== TRANSLATION FUNCTION =====
+        function t(key) {
+            return translations[currentLang][key] || translations['en'][key] || key;
+        }
+
+        function updatePageLanguage() {
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) {
+                    el.placeholder = translations[currentLang][key];
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = currentLang;
+
+            // Re-render dynamic content
+            renderProducts();
+            renderLibrary();
+            renderSocialFeed();
+            renderCart();
+        }
+
+        // ===== RENDER FUNCTIONS =====
+        function renderProducts(filter = 'all') {
+            const filtered = filter === 'all'
+                ? products
+                : products.filter(p => p.tags.includes(filter));
+
+            const isEs = currentLang === 'es';
+
+            productGrid.innerHTML = filtered.map(product => `
+                <article class="product-card" data-id="${product.id}">
+                    <div class="product-image" role="img" aria-label="${isEs ? product.plantEs : product.plant} kokedama">
+                        ${isEs ? product.plantEs : product.plant}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${isEs ? product.nameEs : product.name}</h3>
+                        <div class="product-care">
+                            <span class="care-badge">${product.light === 'low-light' ? '🌙 ' + t('lowLight') : '☀️ ' + t('bright')}</span>
+                            <span class="care-badge">💧 ${isEs ? product.waterEs : product.water}</span>
+                        </div>
+                        <p class="product-price">$${product.price}</p>
+                        <button class="add-to-cart" data-id="${product.id}" aria-label="${t('addToCart')} ${isEs ? product.nameEs : product.name}">
+                            ${t('addToCart')}
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderLibrary() {
+            const isEs = currentLang === 'es';
+
+            libraryGrid.innerHTML = plants.map((plant, index) => `
+                <article class="plant-card">
+                    <div class="plant-icon" aria-hidden="true">${plant.icon}</div>
+                    <div class="plant-details">
+                        <h3>${isEs ? plant.nameEs : plant.name}</h3>
+                        <p class="latin-name">${plant.latin}</p>
+                        <div class="care-info">
+                            <div class="care-item">
+                                <span>${t('lightLabel')}</span>
+                                <strong>${isEs ? plant.lightEs : plant.light}</strong>
+                            </div>
+                            <div class="care-item">
+                                <span>${t('waterLabel')}</span>
+                                <strong>${isEs ? plant.waterEs : plant.water}</strong>
+                            </div>
+                            <div class="care-item">
+                                <span>${t('humidityLabel')}</span>
+                                <strong>${isEs ? plant.humidityEs : plant.humidity}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plant-expand">
+                        <button class="expand-btn" data-index="${index}" aria-expanded="false">
+                            ${t('viewCareTips')}
+                        </button>
+                    </div>
+                    <div class="care-details" id="care-details-${index}">
+                        <h4>${t('careTipsTitle')}</h4>
+                        <ul>
+                            ${(isEs ? plant.careEs : plant.care).map(tip => `<li>${tip}</li>`).join('')}
+                        </ul>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderSocialFeed() {
+            const isEs = currentLang === 'es';
+
+            socialGrid.innerHTML = socialPosts.map((post, index) => `
+                <div class="social-post" tabindex="0" role="img" aria-label="${isEs ? post.captionEs : post.caption}">
+                    <div class="social-post-placeholder">Post ${index + 1}</div>
+                    <div class="social-post-overlay">
+                        <span style="font-size: 1.25rem;">❤️ ${post.likes}</span>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">${isEs ? post.captionEs : post.caption}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCart() {
+            const isEs = currentLang === 'es';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `<p class="cart-empty">${t('cartEmpty')}</p>`;
+                cartTotal.style.display = 'none';
+                cartFooter.style.display = 'none';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.id);
+                return `
+                <div class="cart-item">
+                    <div class="cart-item-image">${isEs ? product.plantEs : product.plant}</div>
+                    <div class="cart-item-details">
+                        <p class="cart-item-name">${isEs ? product.nameEs : product.name}</p>
+                        <p class="cart-item-price">$${item.price}</p>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" data-id="${item.id}" data-action="decrease" aria-label="Decrease quantity">−</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" data-id="${item.id}" data-action="increase" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <button class="cart-item-remove" data-id="${item.id}" aria-label="${t('removeItem')} ${isEs ? product.nameEs : product.name}">${t('removeItem')}</button>
+                </div>
+            `}).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            cartTotal.innerHTML = `<span>${t('cartTotalLabel')}</span><strong>$${total}</strong>`;
+            cartTotal.style.display = 'flex';
+            cartFooter.style.display = 'block';
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCount.textContent = count;
+        }
+
+        // ===== TOAST NOTIFICATIONS =====
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ===== EVENT HANDLERS =====
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartCount();
+            renderCart();
+            const productName = currentLang === 'es' ? product.nameEs : product.name;
+            showToast(`${productName} ${t('addedToCart')}`);
+        }
+
+        function updateCartItem(productId, action) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            if (action === 'increase') {
+                item.qty++;
+            } else if (action === 'decrease') {
+                item.qty--;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+            }
+
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartCount();
+            renderCart();
+        }
+
+        // ===== EVENT LISTENERS =====
+        // Language toggle
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lang-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                currentLang = btn.dataset.lang;
+                updatePageLanguage();
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', !isExpanded);
+            navLinks.classList.toggle('active');
+        });
+
+        // Product filters
+        document.querySelector('.product-filters').addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-btn')) {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                renderProducts(e.target.dataset.filter);
+            }
+        });
+
+        // Add to cart
+        productGrid.addEventListener('click', (e) => {
+            if (e.target.classList.contains('add-to-cart')) {
+                addToCart(parseInt(e.target.dataset.id));
+            }
+        });
+
+        // Plant library expand/collapse
+        libraryGrid.addEventListener('click', (e) => {
+            if (e.target.classList.contains('expand-btn')) {
+                const index = e.target.dataset.index;
+                const details = document.getElementById(`care-details-${index}`);
+                const isExpanded = details.classList.contains('active');
+
+                details.classList.toggle('active');
+                e.target.textContent = isExpanded ? t('viewCareTips') : t('hideCareTips');
+                e.target.setAttribute('aria-expanded', !isExpanded);
+            }
+        });
+
+        // Care guide tabs
+        document.querySelector('.guide-tabs').addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab-btn')) {
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                e.target.classList.add('active');
+                e.target.setAttribute('aria-selected', 'true');
+                document.getElementById(e.target.dataset.tab).classList.add('active');
+            }
+        });
+
+        // Cart modal
+        document.getElementById('openCart').addEventListener('click', () => {
+            cartModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('closeCart').addEventListener('click', () => {
+            cartModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Cart item actions
+        cartItems.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            if (e.target.classList.contains('qty-btn')) {
+                updateCartItem(id, e.target.dataset.action);
+            } else if (e.target.classList.contains('cart-item-remove')) {
+                removeFromCart(id);
+            }
+        });
+
+        // Checkout button
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            showToast(t('checkoutRedirect'));
+        });
+
+        // Newsletter form
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast(t('subscribeSuccess'));
+            e.target.reset();
+        });
+
+        // Keyboard accessibility for cart modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && cartModal.classList.contains('active')) {
+                cartModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ===== INITIALIZE =====
+        renderProducts();
+        renderLibrary();
+        renderSocialFeed();
+    </script>
+</body>
+</html>
